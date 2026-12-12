@@ -1,12 +1,13 @@
-// Entry for make.fun bounty u-azazex-your-session-has-expired-the-one-line-6bbcc24e.
-// One line, at most 199 characters. The line is written verbatim
-// to entry.txt in the output directory; no trailing newline, so the
-// judged text is exactly the line below.
+// Your Session Has Expired: The One-Line Version That Hurts.
+// The session, the patience, the form and the password all expire together.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(outDir, { recursive: true });
-writeFileSync(outDir + '/entry.txt', "Your session has expired, along with your patience, your half-typed form, and the password you were sure you remembered. Please log in again, from the beginning.");
 
-// 161 characters. Written as a single literal so the output
-// is byte-for-byte deterministic across runs.
+const line =
+  'Your session has expired, along with your patience, your half-typed form, and the password you were sure you remembered. Please log in again, from the beginning.';
+
+writeFileSync(outDir + '/entry.txt', line);
+
+// Everything expires at once; 'from the beginning' lands the pain.
